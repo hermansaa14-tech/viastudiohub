@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos · Viastudiohub</title>
+<meta name="description" content="Probá funcionando las soluciones de Viastudiohub: agendas online, asistentes de WhatsApp y más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  igual que la home: estudio de producto, claro y seguro, voseo
+   IDEA   una vitrina de demos: cada tarjeta es una pantalla en miniatura que se puede abrir
+   PICTURE mini pantallas en HTML (agenda, chat) dentro de cada tarjeta
+   COLOUR blanco y crema, teal #0F4C5C, ámbar #FFB703, como la home
+   TYPE   Plus Jakarta Sans títulos + Montserrat texto, Inter dentro de las mini pantallas
+   LAYOUT nav simple, título, filtros, grilla de tarjetas, banda teal de cierre */
+:root{color-scheme:light;--teal:#0F4C5C;--deep:#0B3A47;--night:#072A33;--amber:#FFB703;--bg:#fff;--alt:#F7F4EC;--ink:#0B3A47;--soft:#57707A;--chip:#F3F1EA;--line:#E6E2D6;--shadow:rgba(11,58,71,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.028em;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px "Montserrat",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:var(--teal);color:#F7F4EC}
+.btn.am{background:var(--amber);color:var(--deep)}
+.logo{display:inline-flex;align-items:flex-end;gap:8px;text-decoration:none;font:700 23px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.logo svg{height:24px;width:auto;color:var(--teal)}
+nav{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
+nav .home{margin-left:auto;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px}
+nav .home:hover{background:var(--chip)}
+.hero{padding-block:clamp(44px,7vw,88px) 28px}
+.tag{display:inline-block;background:var(--chip);color:var(--teal);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:600;margin-top:16px;max-width:16ch}
+.lead{font-size:19px;color:var(--soft);max-width:58ch;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;font:600 15px "Montserrat",sans-serif;cursor:pointer;transition:background .2s}
+.chips button:hover{background:var(--chip)}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:#F7F4EC}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:22px;padding-bottom:clamp(56px,8vw,100px)}
+.demo{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.demo:hover{transform:translateY(-4px);box-shadow:0 26px 50px -20px var(--shadow)}
+.shot{background:var(--alt);height:260px;display:grid;place-items:center;position:relative;overflow:hidden}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{font-size:13px;font-weight:700;color:var(--teal);text-transform:none}
+.demo h3{font-size:26px;font-weight:600}
+.demo p{color:var(--soft)}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.feat span{font-size:13px;background:var(--chip);border-radius:999px;padding:4px 11px}
+.go{margin-top:auto;padding-top:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.go i{font-style:normal;transition:transform .25s}
+.demo:hover .go i{transform:translateX(5px)}
+/* mini screens */
+.ph{width:200px;height:300px;margin-top:70px;border-radius:30px;background:#fff;border:7px solid #0B3A47;box-shadow:0 24px 40px -14px rgba(11,58,71,.4);padding:14px 11px;font:500 10px/1.3 Inter,sans-serif;color:#1f1f1f;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.demo:hover .ph{transform:translateY(-10px)}
+.ph small{display:block;color:#888;font-size:9px}
+.ph h6{margin:2px 0 8px;font:700 13px Inter,sans-serif}
+.ph .c2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ph .c2 div{border:1px solid #eee;border-radius:8px;padding:6px}
+.ph .c2 b{display:block;font-size:9.5px}
+.ph .c2 i{display:block;height:24px;border-radius:5px;margin-bottom:4px}
+.ph .bar{margin-top:8px;background:#1f1f1f;color:#fff;border-radius:9px;padding:7px 9px;display:flex;justify-content:space-between;font-weight:700}
+.chat{width:280px;margin-top:40px;border-radius:20px;background:#ECE5DD;padding:14px;box-shadow:0 24px 40px -14px rgba(11,58,71,.35);font:500 12px/1.35 Inter,sans-serif;display:flex;flex-direction:column;gap:7px;transition:transform .5s}
+.demo:hover .chat{transform:translateY(-8px)}
+.chat .hd{background:#075E54;color:#fff;margin:-14px -14px 4px;padding:10px 14px;border-radius:20px 20px 0 0;font-weight:700}
+.chat .m{max-width:82%;padding:7px 10px;border-radius:10px;background:#fff}
+.chat .i{align-self:flex-end;background:#DCF8C6}
+.closing{background:var(--teal);color:#F7F4EC;padding-block:clamp(56px,8vw,96px)}
+.closing .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.closing h2{font-size:clamp(30px,4vw,46px);font-weight:600;max-width:20ch}
+.closing p{color:#cfe0e3;margin-top:10px;max-width:50ch}
+footer{padding-block:26px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.empty{color:var(--soft);padding:20px 0}
+nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
+@media(max-width:600px){nav .home{display:none}nav .home+.btn{margin-left:auto}nav .btn{min-height:44px;padding:0 18px;font-size:15px}.shot{height:230px}.ph{margin-top:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="v" viewBox="0 0 560 540"><path fill="currentColor" transform="translate(0 532) scale(1 -1)" d="M162 0 3 528H175L266 134H270L365 528H527L368 0Z"/><circle cx="500" cy="490" r="42" fill="#FFB703"/></symbol></defs></svg>
+<nav aria-label="Principal"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 560 540" aria-hidden="true"><use href="#v"/></svg>viastudiohub</a>
+<a class="home" href="../">← <span>Volver al </span>inicio</a>
+<a class="btn dk" href="../#contacto">Pedí tu demo</a>
+</div></nav>
+
+<main>
+<section class="hero"><div class="wrap">
+<span class="tag">Demos</span>
+<h1>Probá nuestras soluciones funcionando.</h1>
+<p class="lead">Cada demo es una versión de ejemplo que podés usar como lo haría tu cliente. Después la adaptamos a tu negocio: nombre, logo, servicios, precios y horarios.</p>
+<div class="chips" id="chips" role="tablist" aria-label="Filtrar demos"></div>
+</div>
+<div class="wrap grid" id="grid" aria-live="polite"></div>
+</section>
+</main>
+
+<section class="closing"><div class="wrap">
+<div><h2>¿Querés ver una demo armada para tu rubro?</h2><p>Contanos a qué se dedica tu negocio y te mostramos cómo quedaría.</p></div>
+<a class="btn am" href="../#contacto">Escribinos →</a>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Viastudiohub</span><span>Los negocios, precios y datos de las demos son ejemplos ilustrativos.</span></div></footer>
+
+<script>
+{
+/* Para sumar una demo nueva: agregá un objeto a DEMOS.
+   link: carpeta de la demo (ej. "agenda-estetica/"); type: una de las claves de TYPES; shot: "agenda", "chat" o un HTML propio. */
+const TYPES = {reservas:'Reservas y agendas', asistentes:'Asistentes de WhatsApp'};
+const DEMOS = [
+  {title:'Agenda online para estética', type:'reservas', link:'agenda-estetica/', shot:'agenda',
+   desc:'Tu cliente elige servicios, estilo, profesional, día y horario, y ve el precio antes de pedir el turno.',
+   feat:['Paquetes y ofertas','Gift cards','Turnos seguidos en un clic','Celular y computadora']},
+  {title:'Asistente de WhatsApp con IA', type:'asistentes', link:'../#demo', shot:'chat',
+   desc:'Responde precios, horarios y reservas al instante, y pasa a una persona cuando hace falta.',
+   feat:['Consultorio','Tienda','Restaurante','Atención 24/7']}
+];
+const shots = {
+  agenda:`<div class="ph"><small>Demo Estética</small><h6>Elegí tus servicios</h6><div class="c2"><div><i style="background:#F5E3E0"></i><b>Manicure</b>Bs 90</div><div><i style="background:#E3EEE8"></i><b>Facial</b>Bs 180</div><div><i style="background:#EEE6F3"></i><b>Brushing</b>Bs 110</div><div><i style="background:#F3EDE3"></i><b>Masaje</b>Bs 200</div></div><div class="bar"><span>2 servicios</span><span>Bs 270</span></div></div>`,
+  chat:`<div class="chat"><div class="hd">Consultorio Sonrisa</div><div class="m">¡Hola! ¿En qué te ayudo? 😊</div><div class="m i">¿Cuánto cuesta una limpieza?</div><div class="m">Bs 150, incluye control. ¿Querés reservar?</div><div class="m i">Sí, el jueves</div></div>`
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filter = 'all';
+const chips = document.getElementById('chips'), grid = document.getElementById('grid');
+function render() {
+  const used = [...new Set(DEMOS.map(d => d.type))];
+  chips.innerHTML = [['all', 'Todas'], ...used.map(t => [t, TYPES[t] || t])].map(([k, n]) => `<button type="button" role="tab" aria-selected="${filter === k}" class="${filter === k ? 'on' : ''}" data-f="${k}">${esc(n)}</button>`).join('');
+  const list = DEMOS.filter(d => filter === 'all' || d.type === filter);
+  grid.innerHTML = list.length ? list.map(d => `<a class="demo" href="${esc(d.link)}"><div class="shot">${shots[d.shot] || d.shot || ''}</div><div class="body"><span class="kind">${esc(TYPES[d.type] || d.type)}</span><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><div class="feat">${d.feat.map(f => `<span>${esc(f)}</span>`).join('')}</div><span class="go">Probar la demo <i>→</i></span></div></a>`).join('') : '<p class="empty">No hay demos en esta categoría todavía.</p>';
+  chips.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+}
+render();
+}
+</script>
+</body>
+</html>
