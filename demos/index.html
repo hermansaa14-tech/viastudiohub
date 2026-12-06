@@ -65,6 +65,8 @@ h1{font-size:clamp(38px,5.4vw,64px);font-weight:600;margin-top:16px;max-width:16
 .ph .c2 b{display:block;font-size:9.5px}
 .ph .c2 i{display:block;height:24px;border-radius:5px;margin-bottom:4px}
 .ph .bar{margin-top:8px;background:#1f1f1f;color:#fff;border-radius:9px;padding:7px 9px;display:flex;justify-content:space-between;font-weight:700}
+.ph.ferro{border-color:#102f35}
+.ph .bar.wa{background:#137a4c}
 .chat{width:280px;margin-top:40px;border-radius:20px;background:#ECE5DD;padding:14px;box-shadow:0 24px 40px -14px rgba(11,58,71,.35);font:500 12px/1.35 Inter,sans-serif;display:flex;flex-direction:column;gap:7px;transition:transform .5s}
 .demo:hover .chat{transform:translateY(-8px)}
 .chat .hd{background:#075E54;color:#fff;margin:-14px -14px 4px;padding:10px 14px;border-radius:20px 20px 0 0;font-weight:700}
@@ -112,17 +114,21 @@ nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
 {
 /* Para sumar una demo nueva: agregá un objeto a DEMOS.
    link: carpeta de la demo (ej. "agenda-estetica/"); type: una de las claves de TYPES; shot: "agenda", "chat" o un HTML propio. */
-const TYPES = {reservas:'Reservas y agendas', asistentes:'Asistentes de WhatsApp'};
+const TYPES = {reservas:'Reservas y agendas', catalogos:'Catálogos y pedidos', asistentes:'Asistentes de WhatsApp'};
 const DEMOS = [
   {title:'Agenda online para estética', type:'reservas', link:'agenda-estetica/', shot:'agenda',
    desc:'Tu cliente elige servicios, estilo, profesional, día y horario, y ve el precio antes de pedir el turno.',
    feat:['Paquetes y ofertas','Gift cards','Turnos seguidos en un clic','Celular y computadora']},
+  {title:'Catálogo con pedidos por WhatsApp para ferretería', type:'catalogos', link:'catalogo-ferreteria/', shot:'catalogo',
+   desc:'Tu cliente arma el pedido con precios, kits y calculadora de materiales, y te lo manda listo por WhatsApp.',
+   feat:['Kits con descuento','Calculadora de pintura y pisos','Pedidos por WhatsApp','Panel de precios y stock']},
   {title:'Asistente de WhatsApp con IA', type:'asistentes', link:'../#demo', shot:'chat',
    desc:'Responde precios, horarios y reservas al instante, y pasa a una persona cuando hace falta.',
    feat:['Consultorio','Tienda','Restaurante','Atención 24/7']}
 ];
 const shots = {
   agenda:`<div class="ph"><small>Demo Estética</small><h6>Elegí tus servicios</h6><div class="c2"><div><i style="background:#F5E3E0"></i><b>Manicure</b>Bs 90</div><div><i style="background:#E3EEE8"></i><b>Facial</b>Bs 180</div><div><i style="background:#EEE6F3"></i><b>Brushing</b>Bs 110</div><div><i style="background:#F3EDE3"></i><b>Masaje</b>Bs 200</div></div><div class="bar"><span>2 servicios</span><span>Bs 270</span></div></div>`,
+  catalogo:`<div class="ph ferro"><small>Demo Ferretería</small><h6>¿Qué trabajo tenés?</h6><div class="c2"><div><i style="background:#E6ECE9"></i><b>Pintura 20 L</b>Bs 285</div><div><i style="background:#EEE6D8"></i><b>Cemento</b>Bs 58</div><div><i style="background:#FFF0CD"></i><b>Foco LED</b>Bs 22</div><div><i style="background:#E5EBE0"></i><b>Taladro</b>Bs 460</div></div><div class="bar wa"><span>Pedir por WhatsApp</span><span>Bs 825</span></div></div>`,
   chat:`<div class="chat"><div class="hd">Consultorio Sonrisa</div><div class="m">¡Hola! ¿En qué te ayudo? 😊</div><div class="m i">¿Cuánto cuesta una limpieza?</div><div class="m">Bs 150, incluye control. ¿Querés reservar?</div><div class="m i">Sí, el jueves</div></div>`
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
