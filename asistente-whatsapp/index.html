@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asistente de WhatsApp con IA para tu negocio · Desde 119 Bs/mes | Via StudioHub</title>
+<script src="../assets/js/vsh-track.js?v=a9c4ddb7"></script>
   <meta name="description" content="Asistente de WhatsApp con IA armado con los datos de tu negocio: responde a tus clientes, ordena sus solicitudes y te avisa cuando hace falta. Desde 119 Bs/mes. Pedí tu demo gratis. Santa Cruz de la Sierra.">
   <meta property="og:title" content="Tu asistente de WhatsApp con IA, con los datos de tu negocio | Via StudioHub">
   <meta property="og:description" content="Asistente de WhatsApp con IA armado con los datos de tu negocio: responde a tus clientes, ordena sus solicitudes y te avisa cuando hace falta. Desde 119 Bs/mes. Pedí tu demo gratis. Santa Cruz de la Sierra.">
@@ -16,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/vsh.css?v=e7c232f7">
-  <link rel="stylesheet" href="../assets/css/vsh-home.css?v=1">
+  <link rel="stylesheet" href="../assets/css/vsh-home.css?v=7252bf9a">
 </head>
 <body class="skin-home" data-ads="1">
 
@@ -536,31 +537,14 @@
 </div>
 
 <script>
-/* Landing Meta Ads: UTM y eventos. No manda contenido de conversaciones ni datos personales. */
+/* Landing Meta Ads: agrega la referencia de la campaña al mensaje de WhatsApp. Los eventos se miden en vsh-track.js. */
 (function(){
-  var q=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"],u={};
-  try{u=JSON.parse(sessionStorage.getItem("vsh_utm")||"{}")}catch(e){}
-  k.forEach(function(n){if(q.get(n))u[n]=q.get(n)});
-  try{sessionStorage.setItem("vsh_utm",JSON.stringify(u))}catch(e){}
-  window.VSH_UTM=u;
-  var ref=[u.utm_campaign,u.utm_content].filter(Boolean).join("/");
+  var u=window.VSH_UTM||{},ref=[u.utm_campaign,u.utm_content].filter(Boolean).join("/");
   if(ref)document.querySelectorAll("[data-wa]").forEach(function(a){a.setAttribute("data-wa",a.getAttribute("data-wa")+" (ref: "+ref.slice(0,60)+")")});
-  function ev(name,p){p=Object.assign({},p||{},{utm_source:u.utm_source||"",utm_campaign:u.utm_campaign||"",utm_content:u.utm_content||""});
-    if(window.fbq)window.fbq("trackCustom",name,p);if(window.gtag)window.gtag("event",name,p)}
-  window.vshEv=ev;
-  document.addEventListener("click",function(e){var a=e.target.closest("[data-ev]");if(!a)return;var t=a.getAttribute("data-ev");
-    if(a.hasAttribute("data-wa")){ev("WhatsAppClick",{cta:t});if(t==="demo")ev("PersonalizedDemoClick",{});if(t==="plan")ev("SelectPlan",{plan:a.getAttribute("data-plan")})}
-    else if(t==="demo_start"){ev("DemoStart",{demo:a.getAttribute("data-demo")});if(a.getAttribute("data-demo")==="chat_ia"){var b=document.getElementById("vcBtn");if(b&&document.getElementById("vcP").hidden)b.click()}}
-  },true);
-  var seen={};function once(n,p){if(seen[n])return;seen[n]=1;ev(n,p)}
-  addEventListener("load",function(){
-    var pl=document.getElementById("planes");if(pl&&"IntersectionObserver"in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){once("ViewPricing");o.disconnect()}},{threshold:.3}).observe(pl);
-    var d=document.querySelector(".dia-asistente");if(d)d.addEventListener("click",function(){once("DemoInteraction",{demo:"un_dia"})});
-    document.addEventListener("submit",function(e){if(e.target.id==="vcF")once("DemoInteraction",{demo:"chat_ia"})},true);
-  });
+  document.addEventListener("click",function(e){var a=e.target.closest("[data-ev=demo_start]");if(a&&a.getAttribute("data-demo")==="chat_ia"){var b=document.getElementById("vcBtn"),p=document.getElementById("vcP");if(b&&p&&p.hidden)b.click()}},true);
 })();
 </script>
-<script src="../assets/js/vsh.js?v=f4f00d05"></script>
+<script src="../assets/js/vsh.js?v=3d034fe7"></script>
 <script src="../assets/js/vsh-chat.js?v=1" defer></script>
 </body>
 </html>
