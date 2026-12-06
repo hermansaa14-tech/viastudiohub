@@ -95,3 +95,8 @@ body.skin-home::before,body.skin-home::after{background-image:none!important}
 .skin-home .precio-prox li svg{color:#9AA8AD!important}
 .skin-home .precio.destacado .precio-prox li svg{color:rgba(255,255,255,.6)!important}
 .skin-home .precio:not(.destacado) .precio-boton .wa-logo{color:#25D366;opacity:1}
+/* Bottoni WhatsApp: colori originali */
+.skin-home .boton-grande,.skin-home .cierre .boton-grande,.skin-home .precio.destacado .boton{background:#25D366!important;border-color:#25D366!important;color:#fff!important;box-shadow:0 12px 28px -12px rgba(37,211,102,.7)}
+.skin-home .boton-grande:hover,.skin-home .cierre .boton-grande:hover,.skin-home .precio.destacado .boton:hover{background:#1EBE5A!important;border-color:#1EBE5A!important}
+.skin-home .boton-grande .wa-logo,.skin-home .precio.destacado .boton .wa-logo{color:#fff!important}
+.skin-home .precio.destacado{border-color:rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.35)}
