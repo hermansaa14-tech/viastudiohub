@@ -4,7 +4,7 @@
 /* Número de WhatsApp de Viastudiohub (código de país + número, solo dígitos). */
 const VSH_WHATSAPP = "59169789641";
 /* Medición: pegar los ID cuando existan. Vacíos = no se carga nada. */
-const VSH_META_PIXEL_ID = "";   // ej. "123456789012345"
+const VSH_META_PIXEL_ID = "";   // el Pixel se instala en assets/js/vsh-track.js: dejar vacío para no duplicarlo
 const VSH_GA4_ID = "";          // ej. "G-XXXXXXXXXX"
 /* Redes sociales: pegar la dirección completa de cada perfil. Si queda vacía, el ícono no se muestra. */
 /* Agenda de llamadas (landing Diagnóstico).
@@ -68,15 +68,7 @@ document.querySelectorAll("[data-red]").forEach(function (enlace) {
     window.gtag("js", new Date());
     window.gtag("config", VSH_GA4_ID);
   }
-  /* Cada clic en un botón de WhatsApp cuenta como contacto.
-     En la landing de publicidad (body[data-ads]) no: ahí el clic se mide como WhatsAppClick, no como lead. */
-  if (!document.body.hasAttribute("data-ads")) document.querySelectorAll("[data-wa]").forEach(function (enlace) {
-    enlace.addEventListener("click", function () {
-      const pagina = location.pathname;
-      if (window.fbq) window.fbq("track", "Contact", { content_name: pagina });
-      if (window.gtag) window.gtag("event", "generate_lead", { method: "whatsapp", page_path: pagina });
-    });
-  });
+  /* Los clics en WhatsApp y los demás eventos de campaña se miden en vsh-track.js (WhatsAppClick, no Lead). */
 })();
 
 /* 3. Botón fijo en móvil: aparece cuando el botón principal sale de la pantalla */
