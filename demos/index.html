@@ -93,7 +93,7 @@ footer{padding-block:26px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .empty{color:var(--soft);padding:20px 0}
 nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
-@media(max-width:600px){nav .home{display:none}nav .home+.btn{margin-left:auto}nav .btn{min-height:44px;padding:0 18px;font-size:15px}.shot{height:230px}.ph{margin-top:60px}}
+@media(max-width:600px){nav .home{display:none}nav .home+.btn{margin-left:auto}nav .btn{min-height:44px;padding:0 18px;font-size:15px}}
 .pts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500}
 .pts li{display:flex;align-items:center;gap:8px}
 .pts li::before{content:'';width:18px;height:18px;flex:none;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B3A47' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -106,6 +106,29 @@ nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
 .steps p{color:var(--soft);font-size:15px}
 .ph.ferro .bar.wa{background:#137a4c}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.pts{flex-direction:column}}
+
+
+/* Tarjetas de demo: captura real, mínimas */
+.grid{gap:28px}
+.dm{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);box-shadow:0 2px 6px rgba(11,58,71,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.dm:hover,.dm:focus-visible{transform:translateY(-6px);border-color:#F3D48A;box-shadow:0 30px 60px -26px rgba(11,58,71,.4),0 0 0 4px rgba(255,183,3,.35)}
+.dm-shot{position:relative;aspect-ratio:5/6;overflow:hidden;background:var(--alt);border-bottom:1px solid var(--line)}
+.dm-shot img{position:absolute;left:0;top:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;transition:top 4.5s ease-in-out,transform 4.5s ease-in-out}
+.dm:hover .dm-shot img{top:100%;transform:translateY(-100%)}
+.dm-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,58,71,.55));opacity:0;transition:opacity .35s}
+.dm:hover .dm-shot::after{opacity:1}
+.dm-cta{position:absolute;left:50%;bottom:22px;z-index:1;transform:translate(-50%,14px);opacity:0;background:var(--amber);color:var(--deep);font-weight:800;font-size:15px;border-radius:999px;padding:12px 22px;white-space:nowrap;box-shadow:0 12px 26px -8px rgba(0,0,0,.4);transition:opacity .35s,transform .35s}
+.dm-cta i{font-style:normal;display:inline-block;transition:transform .25s}
+.dm:hover .dm-cta,.dm:focus-visible .dm-cta{opacity:1;transform:translate(-50%,0)}
+.dm:hover .dm-cta i{transform:translateX(4px)}
+.dm-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px 20px}
+.dm-foot h3{font-size:21px;font-weight:600;margin:2px 0 4px;transition:color .25s}
+.dm-foot p{color:var(--soft);font-size:14.5px;line-height:1.45}
+.dm:hover .dm-foot h3{color:var(--teal)}
+.dm-ic{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);transition:background .3s,color .3s,transform .3s,border-color .3s}
+.dm:hover .dm-ic{background:var(--teal);border-color:var(--teal);color:#fff;transform:rotate(45deg)}
+@media(hover:none){.dm-cta{opacity:1;transform:translate(-50%,0);font-size:14px;padding:10px 18px}.dm-shot::after{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.dm-shot img{transition:none}.dm:hover .dm-shot img{top:0;transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -154,21 +177,17 @@ const TYPES = {reservas:'Reservas y agendas', catalogos:'Catálogos y pedidos', 
 /* Número de WhatsApp de Viastudiohub (el mismo de assets/js/vsh.js). */
 const VSH_WHATSAPP = '59169789641';
 const DEMOS = [
-  {title:'Agenda online para estética', type:'reservas', link:'agenda-estetica/', shot:'agenda', gain:'Recibís reservas a toda hora sin contestar mensajes uno por uno.', para:'Centros de estética, peluquerías y spas',
+  {title:'Agenda online para estética', type:'reservas', link:'agenda-estetica/', shot:'agenda-estetica.jpg', short:'Reservas online con precio y horario al instante.', gain:'Recibís reservas a toda hora sin contestar mensajes uno por uno.', para:'Centros de estética, peluquerías y spas',
    desc:'Tu cliente elige servicios, estilo, profesional, día y horario, y ve el precio antes de pedir el turno.',
    feat:['Paquetes y ofertas','Gift cards','Turnos seguidos en un clic','Celular y computadora']},
-  {title:'Catálogo con pedidos por WhatsApp para ferretería', type:'catalogos', link:'catalogo-ferreteria/', shot:'catalogo', gain:'Te llegan pedidos completos con total, en vez de preguntas sueltas de precios.', para:'Ferreterías, distribuidoras y tiendas',
+  {title:'Catálogo con pedidos por WhatsApp para ferretería', type:'catalogos', link:'catalogo-ferreteria/', shot:'catalogo-ferreteria.jpg', short:'Pedidos completos que llegan listos por WhatsApp.', gain:'Te llegan pedidos completos con total, en vez de preguntas sueltas de precios.', para:'Ferreterías, distribuidoras y tiendas',
    desc:'Tu cliente arma el pedido con precios, kits y calculadora de materiales, y te lo manda listo por WhatsApp.',
    feat:['Kits con descuento','Calculadora de pintura y pisos','Pedidos por WhatsApp','Panel de precios y stock']},
-  {title:'Asistente de WhatsApp con IA', type:'asistentes', link:'../#demo', shot:'chat', gain:'Respondés al instante, incluso de noche, sin sumar personal.', para:'Consultorios, tiendas y restaurantes',
+  {title:'Asistente de WhatsApp con IA', type:'asistentes', link:'../#demo', shot:'asistente-whatsapp.jpg', short:'Responde precios y reservas por vos, las 24 horas.', gain:'Respondés al instante, incluso de noche, sin sumar personal.', para:'Consultorios, tiendas y restaurantes',
    desc:'Responde precios, horarios y reservas al instante, y pasa a una persona cuando hace falta.',
    feat:['Consultorio','Tienda','Restaurante','Atención 24/7']}
 ];
-const shots = {
-  agenda:`<div class="ph"><small>Demo Estética</small><h6>Elegí tus servicios</h6><div class="c2"><div><i style="background:#F5E3E0"></i><b>Manicure</b>Bs 90</div><div><i style="background:#E3EEE8"></i><b>Facial</b>Bs 180</div><div><i style="background:#EEE6F3"></i><b>Brushing</b>Bs 110</div><div><i style="background:#F3EDE3"></i><b>Masaje</b>Bs 200</div></div><div class="bar"><span>2 servicios</span><span>Bs 270</span></div></div>`,
-  catalogo:`<div class="ph ferro"><small>Demo Ferretería</small><h6>¿Qué trabajo tenés?</h6><div class="c2"><div><i style="background:#E6ECE9"></i><b>Pintura 20 L</b>Bs 285</div><div><i style="background:#EEE6D8"></i><b>Cemento</b>Bs 58</div><div><i style="background:#FFF0CD"></i><b>Foco LED</b>Bs 22</div><div><i style="background:#E5EBE0"></i><b>Taladro</b>Bs 460</div></div><div class="bar wa"><span>Pedir por WhatsApp</span><span>Bs 825</span></div></div>`,
-  chat:`<div class="chat"><div class="hd">Consultorio Sonrisa</div><div class="m">¡Hola! ¿En qué te ayudo? 😊</div><div class="m i">¿Cuánto cuesta una limpieza?</div><div class="m">Bs 150, incluye control. ¿Querés reservar?</div><div class="m i">Sí, el jueves</div></div>`
-};
+const IMG = '../assets/img/demos/';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let filter = 'all';
 const chips = document.getElementById('chips'), grid = document.getElementById('grid');
@@ -176,7 +195,7 @@ function render() {
   const used = [...new Set(DEMOS.map(d => d.type))];
   chips.innerHTML = [['all', 'Todas'], ...used.map(t => [t, TYPES[t] || t])].map(([k, n]) => `<button type="button" role="tab" aria-selected="${filter === k}" class="${filter === k ? 'on' : ''}" data-f="${k}">${esc(n)}</button>`).join('');
   const list = DEMOS.filter(d => filter === 'all' || d.type === filter);
-  grid.innerHTML = list.length ? list.map(d => `<article class="demo"><div class="shot" aria-hidden="true">${shots[d.shot] || d.shot || ''}</div><div class="body"><span class="kind">${esc(TYPES[d.type] || d.type)}</span><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p>${d.gain ? `<p class="gain">${esc(d.gain)}</p>` : ''}${d.para ? `<p class="for"><b>Ideal para:</b> ${esc(d.para)}</p>` : ''}<div class="feat">${d.feat.map(f => `<span>${esc(f)}</span>`).join('')}</div><div class="acts"><a class="go" href="${esc(d.link)}">Probar la demo <i>→</i></a><a class="want" target="_blank" rel="noopener" href="https://wa.me/${VSH_WHATSAPP}?text=${encodeURIComponent('Hola Viastudiohub, vi la demo «' + d.title + '» y quiero una así para mi negocio.')}">Quiero una así</a></div></div></article>`).join('') : '<p class="empty">No hay demos en esta categoría todavía.</p>';
+  grid.innerHTML = list.length ? list.map(d => `<a class="dm" href="${esc(d.link)}"><div class="dm-shot"><img src="${IMG + esc(d.shot)}" alt="Vista de la demo ${esc(d.title)}" loading="lazy" width="800"><span class="dm-cta">Probar la demo <i>→</i></span></div><div class="dm-foot"><div><span class="kind">${esc(TYPES[d.type] || d.type)}</span><h3>${esc(d.title)}</h3><p>${esc(d.short || d.desc)}</p></div><span class="dm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></a>`).join('') : '<p class="empty">No hay demos en esta categoría todavía.</p>';
   chips.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
 }
 render();
