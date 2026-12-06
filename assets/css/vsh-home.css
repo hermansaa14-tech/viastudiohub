@@ -89,3 +89,9 @@ body.skin-home::before,body.skin-home::after{background-image:none!important}
 .skin-home .precio:not(.destacado) .precio-para,.skin-home .precio:not(.destacado) .precio-etiqueta,.skin-home .precio:not(.destacado) .precio-mes span{color:#57707A}
 .skin-home .precio:not(.destacado) .precio-items svg{color:#1F7A6D}
 .skin-home .cierre-chat{color:#111B21}.skin-home .cierre-chat .cc-msg{color:#111B21}
+.skin-home .precio-prox-t{margin:14px 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7A8A90}
+.skin-home .precio.destacado .precio-prox-t{color:rgba(255,255,255,.7)}
+.skin-home .precio-prox li{opacity:.72;font-size:.92em}
+.skin-home .precio-prox li svg{color:#9AA8AD!important}
+.skin-home .precio.destacado .precio-prox li svg{color:rgba(255,255,255,.6)!important}
+.skin-home .precio:not(.destacado) .precio-boton .wa-logo{color:#25D366;opacity:1}
