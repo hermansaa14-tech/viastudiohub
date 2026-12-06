@@ -93,7 +93,7 @@ footer{padding-block:26px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .empty{color:var(--soft);padding:20px 0}
 nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
-@media(max-width:600px){nav .home{display:none}nav .home+.btn{margin-left:auto}nav .btn{min-height:44px;padding:0 18px;font-size:15px}.shot{height:230px}.ph{margin-top:60px}}
+@media(max-width:600px){nav .home{display:none}nav .home+.btn{margin-left:auto}nav .btn{min-height:44px;padding:0 18px;font-size:15px}}
 .pts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500}
 .pts li{display:flex;align-items:center;gap:8px}
 .pts li::before{content:'';width:18px;height:18px;flex:none;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B3A47' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -106,6 +106,49 @@ nav .btn{margin-left:auto}nav .home+.btn{margin-left:0}
 .steps p{color:var(--soft);font-size:15px}
 .ph.ferro .bar.wa{background:#137a4c}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.pts{flex-direction:column}}
+
+/* Escenas de vista previa */
+.shot{height:270px;display:block}
+.scene{position:absolute;inset:0;overflow:hidden;font:500 11px/1.3 Inter,system-ui,sans-serif;color:#1d2a2e}
+.scene::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-90px;opacity:.55;filter:blur(2px)}
+.s-agenda{background:linear-gradient(135deg,#FBF1EE 0%,#F3E2DC 100%)}.s-agenda::before{background:radial-gradient(circle,#F2C9BE,transparent 70%)}
+.s-ferro{background:linear-gradient(135deg,#173f45 0%,#0f2f35 100%)}.s-ferro::before{background:radial-gradient(circle,#f9ba3866,transparent 70%)}
+.s-chat{background:linear-gradient(135deg,#E3F2EA 0%,#CFE8DC 100%)}.s-chat::before{background:radial-gradient(circle,#25D36655,transparent 70%)}
+.win{position:absolute;left:7%;top:30px;width:80%;height:260px;background:#fff;border-radius:14px;box-shadow:0 30px 50px -20px rgba(11,40,50,.45),0 0 0 1px rgba(11,40,50,.06);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wbar{display:flex;align-items:center;gap:5px;padding:9px 11px;background:#F4F3EF;border-bottom:1px solid #ebe8e0}
+.wbar i{width:7px;height:7px;border-radius:50%;background:#E0DDD4}.wbar i:first-child{background:#F0A39B}.wbar i:nth-child(2){background:#F3CF7A}.wbar i:nth-child(3){background:#9ED3A6}
+.wbar .url{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:3px 8px;font-size:9.5px;color:#8a8f8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbody{padding:12px}
+.wh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}.wh b{font-size:13.5px;letter-spacing:-.01em}.wh em{font-style:normal;font-size:9.5px;color:#9a9f9c}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.t{border:1px solid #eee;border-radius:10px;padding:6px;position:relative;background:#fff}
+.t i{display:grid;place-items:center;height:42px;border-radius:7px;margin-bottom:5px}.t i svg{width:34px;height:34px}
+.t b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t span{font-size:9.5px;color:#6b7472}
+.t.on{border-color:#C98B7E;box-shadow:0 0 0 2px #F1D4CC}
+.t u{position:absolute;top:9px;left:9px;text-decoration:none;background:#f9ba38;color:#102f35;font-weight:800;font-size:8.5px;border-radius:9px;padding:1px 5px}
+.days{display:flex;gap:6px;margin-top:10px}.days span{flex:1;text-align:center;border:1px solid #eee;border-radius:9px;padding:5px 0;font-size:9px;color:#8a8f8c}.days b{font-size:12px;color:#1d2a2e}
+.days .on{background:#2b2b2b;border-color:#2b2b2b;color:#ddd}.days .on b{color:#fff}
+.kit{margin-top:10px;display:flex;justify-content:space-between;align-items:center;background:#FFF4D6;border-radius:9px;padding:8px 10px;font-weight:600}.kit b{font-size:12px}
+.fl{position:absolute;background:#fff;border-radius:14px;box-shadow:0 18px 34px -12px rgba(11,40,50,.45);display:flex;align-items:center;gap:9px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fl.f1{right:5%;bottom:26px;padding:10px 13px 10px 10px;max-width:72%}
+.fl.f1 b{display:block;font-size:12px}.fl.f1 small{display:block;color:#6b7472;font-size:10px}
+.ok{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#C98B7E;color:#fff;font-weight:800;font-size:13px}
+.fl.wa .ok{background:#25A35A}.ok.g{background:#0F4C5C}
+.fl.f2{right:6%;top:16px;flex-direction:column;align-items:flex-start;gap:0;padding:8px 13px}
+.fl.f2 small{font-size:9.5px;color:#6b7472}.fl.f2 b{font:800 17px/1.1 "Plus Jakarta Sans",sans-serif;color:#0B3A47}
+.fl.amb{background:#f9ba38}.fl.amb small{color:#5d4300}.fl.amb b{color:#102f35}
+.fl.grn{background:#0F4C5C}.fl.grn small{color:#bcd6da}.fl.grn b{color:#fff}
+.chatw{background:#ECE5DD;left:7%;width:74%}
+.wbar.dark{background:#075E54;border:0;color:#fff;gap:8px;padding:9px 12px}.wbar.dark small{display:block;font-size:9px;opacity:.8}.wbar.dark b{font-size:11.5px}
+.av{width:24px;height:24px;border-radius:50%;background:#fff;color:#075E54;display:grid;place-items:center;font-weight:800;font-size:9px}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:10px}
+.msgs .m{max-width:80%;padding:6px 9px;border-radius:9px;background:#fff;font-size:10.5px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.msgs .i{align-self:flex-end;background:#DCF8C6}
+.s-chat .fl.f2{top:104px;right:4%}
+.demo:hover .win{transform:translateY(-6px)}
+.demo:hover .fl.f1{transform:translate(-4px,-10px)}
+.demo:hover .fl.f2{transform:translateY(-6px) rotate(-3deg)}
+@media(max-width:600px){.shot{height:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -165,9 +208,30 @@ const DEMOS = [
    feat:['Consultorio','Tienda','Restaurante','Atención 24/7']}
 ];
 const shots = {
-  agenda:`<div class="ph"><small>Demo Estética</small><h6>Elegí tus servicios</h6><div class="c2"><div><i style="background:#F5E3E0"></i><b>Manicure</b>Bs 90</div><div><i style="background:#E3EEE8"></i><b>Facial</b>Bs 180</div><div><i style="background:#EEE6F3"></i><b>Brushing</b>Bs 110</div><div><i style="background:#F3EDE3"></i><b>Masaje</b>Bs 200</div></div><div class="bar"><span>2 servicios</span><span>Bs 270</span></div></div>`,
-  catalogo:`<div class="ph ferro"><small>Demo Ferretería</small><h6>¿Qué trabajo tenés?</h6><div class="c2"><div><i style="background:#E6ECE9"></i><b>Pintura 20 L</b>Bs 285</div><div><i style="background:#EEE6D8"></i><b>Cemento</b>Bs 58</div><div><i style="background:#FFF0CD"></i><b>Foco LED</b>Bs 22</div><div><i style="background:#E5EBE0"></i><b>Taladro</b>Bs 460</div></div><div class="bar wa"><span>Pedir por WhatsApp</span><span>Bs 825</span></div></div>`,
-  chat:`<div class="chat"><div class="hd">Consultorio Sonrisa</div><div class="m">¡Hola! ¿En qué te ayudo? 😊</div><div class="m i">¿Cuánto cuesta una limpieza?</div><div class="m">Bs 150, incluye control. ¿Querés reservar?</div><div class="m i">Sí, el jueves</div></div>`
+  agenda:`<div class="scene s-agenda">
+    <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="url">estudio-aura.bo/reservar</span></div>
+      <div class="wbody"><div class="wh"><b>Elegí tus servicios</b><em>Paso 1 de 4</em></div>
+        <div class="tiles"><div class="t on"><i style="background:linear-gradient(135deg,#F6D9D3,#EBB9AE)"></i><b>Manicure</b><span>Bs 90</span></div><div class="t"><i style="background:linear-gradient(135deg,#DCEBE3,#B9D6C6)"></i><b>Facial</b><span>Bs 180</span></div><div class="t on"><i style="background:linear-gradient(135deg,#E9DEF2,#CDB8E0)"></i><b>Brushing</b><span>Bs 110</span></div></div>
+        <div class="days"><span>Lun<br><b>8</b></span><span class="on">Mar<br><b>9</b></span><span>Mié<br><b>10</b></span><span>Jue<br><b>11</b></span><span>Vie<br><b>12</b></span></div>
+      </div></div>
+    <div class="fl f1"><span class="ok">✓</span><div><b>Turno solicitado</b><small>Mar 9 · 10:30 con Camila</small></div></div>
+    <div class="fl f2"><small>Total</small><b>Bs 200</b></div>
+  </div>`,
+  catalogo:`<div class="scene s-ferro">
+    <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="url">ferronorte.bo/catalogo</span></div>
+      <div class="wbody"><div class="wh"><b>¿Qué trabajo tenés?</b><em>22 productos</em></div>
+        <div class="tiles"><div class="t"><i style="background:#E6ECE9"><svg viewBox="0 0 40 40"><rect x="10" y="12" width="20" height="20" rx="3" fill="#fff" stroke="#9fb3ad"/><rect x="10" y="19" width="20" height="7" fill="#1c7370"/></svg></i><b>Pintura 20 L</b><span>Bs 285</span><u>−11%</u></div><div class="t"><i style="background:#EEE6D8"><svg viewBox="0 0 40 40"><path d="M11 11h18l2 4-1 17H10l-1-17z" fill="#d6c193"/><rect x="13" y="19" width="14" height="7" rx="1" fill="#264d4d"/></svg></i><b>Cemento</b><span>Bs 58</span></div><div class="t"><i style="background:#FFF0CD"><svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="8" fill="#fff8d5" stroke="#c6b97e"/><rect x="16" y="24" width="8" height="7" rx="1" fill="#aebcb7"/></svg></i><b>Foco LED</b><span>Bs 22</span></div></div>
+        <div class="kit"><span>Kit pintura completa</span><b>Bs 350</b></div>
+      </div></div>
+    <div class="fl f1 wa"><span class="ok">✓</span><div><b>Pedido por WhatsApp</b><small>4 productos · Bs 825</small></div></div>
+    <div class="fl f2 amb"><small>Kits</small><b>−8%</b></div>
+  </div>`,
+  chat:`<div class="scene s-chat">
+    <div class="win chatw"><div class="wbar dark"><span class="av">CS</span><div><b>Consultorio Sonrisa</b><small>en línea</small></div></div>
+      <div class="msgs"><div class="m">¡Hola! ¿En qué te ayudo? 😊</div><div class="m i">¿Cuánto cuesta una limpieza?</div><div class="m">Bs 150, incluye control. ¿Te reservo el jueves a las 10:00?</div><div class="m i">¡Sí, perfecto!</div></div></div>
+    <div class="fl f1"><span class="ok g">⚡</span><div><b>Respuesta en 3 s</b><small>Incluso a las 23:40</small></div></div>
+    <div class="fl f2 grn"><small>Atención</small><b>24/7</b></div>
+  </div>`
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let filter = 'all';
