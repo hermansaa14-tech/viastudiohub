@@ -100,3 +100,6 @@ body.skin-home::before,body.skin-home::after{background-image:none!important}
 .skin-home .boton-grande:hover,.skin-home .cierre .boton-grande:hover,.skin-home .precio.destacado .boton:hover{background:#1EBE5A!important;border-color:#1EBE5A!important}
 .skin-home .boton-grande .wa-logo,.skin-home .precio.destacado .boton .wa-logo{color:#fff!important}
 .skin-home .precio.destacado{border-color:rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.skin-home .pie .marca{color:#fff!important}.skin-home .pie .marca-v{color:#fff}.skin-home .pie .marca-v circle{fill:#FFB703}
+@media(min-width:901px){.skin-home .pie-rejilla{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(max-content,1.2fr) minmax(0,.9fr)}}
+.skin-home .pie a[href^="mailto"]{overflow-wrap:anywhere}
