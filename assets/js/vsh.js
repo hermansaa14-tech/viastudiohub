@@ -68,8 +68,9 @@ document.querySelectorAll("[data-red]").forEach(function (enlace) {
     window.gtag("js", new Date());
     window.gtag("config", VSH_GA4_ID);
   }
-  /* Cada clic en un botón de WhatsApp cuenta como contacto */
-  document.querySelectorAll("[data-wa]").forEach(function (enlace) {
+  /* Cada clic en un botón de WhatsApp cuenta como contacto.
+     En la landing de publicidad (body[data-ads]) no: ahí el clic se mide como WhatsAppClick, no como lead. */
+  if (!document.body.hasAttribute("data-ads")) document.querySelectorAll("[data-wa]").forEach(function (enlace) {
     enlace.addEventListener("click", function () {
       const pagina = location.pathname;
       if (window.fbq) window.fbq("track", "Contact", { content_name: pagina });
